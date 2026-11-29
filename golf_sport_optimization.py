@@ -202,6 +202,7 @@ def _solve_pulp(rhs_overrides, demand_max_mult, integer, include_ad_in_obj, unli
         return pulp.LpVariable(name, lowBound=lb, upBound=ub, cat=cat)
 
     def add_c(expr, name):
+        nonlocal prob
         if hasattr(prob, "addConstraint") and hasattr(prob, "add_variable"):
             return prob.addConstraint(expr, name)
         prob += expr, name
